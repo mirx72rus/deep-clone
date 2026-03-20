@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deep Copy Task</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <p class="eyebrow">JavaScript / TypeScript</p>
+      <h1>Функция глубокого копирования объекта</h1>
+      <p class="lead">
+        Реализовать `deepClone`, которая создаёт независимую копию объекта,
+        корректно обрабатывает вложенные структуры, циклические ссылки и сохраняет прототипы.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Требования</h2>
+      <ul class="requirements">
+        <li>Функция принимает один аргумент и возвращает глубокую копию исходного объекта.</li>
+        <li>Корректно копирует вложенные объекты, массивы, `Map`, `Set`, `Date` и примитивы.</li>
+        <li>Обрабатывает циклические ссылки без бесконечной рекурсии.</li>
+        <li>Сохраняет функции, символы и прототип исходного объекта.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Ожидаемое поведение</h2>
+      <div class="code-grid">
+        <article class="code-block">
+          <h3>Исходный объект</h3>
+          <pre><code>const source = {
+  user: {
+    name: "Mira",
+    roles: ["admin", "editor"]
+  },
+  createdAt: new Date(),
+  meta: new Map([["active", true]])
+};</code></pre>
+        </article>
+
+        <article class="code-block accent">
+          <h3>Результат</h3>
+          <pre><code>const copy = deepClone(source);
+
+copy.user.name = "Alex";
+
+console.log(source.user.name); // "Mira"
+console.log(copy !== source);  // true</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Файл решения</h2>
+      <p class="lead compact">
+        Готовая реализация находится в файле <code>solution.js</code> и учитывает
+        циклические ссылки, `Map`, `Set`, `Date`, `RegExp`, символьные ключи и сохранение прототипа.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

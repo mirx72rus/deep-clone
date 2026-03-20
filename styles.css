@@ -1,0 +1,149 @@
+:root {
+  --bg: #f4efe7;
+  --bg-accent: #e3dccf;
+  --panel: rgba(255, 252, 246, 0.86);
+  --panel-strong: #fffaf1;
+  --text: #231815;
+  --muted: #65544d;
+  --line: rgba(70, 43, 31, 0.14);
+  --primary: #a0432b;
+  --primary-dark: #6e2918;
+  --secondary: #215f5b;
+  --shadow: 0 20px 40px rgba(59, 33, 24, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(160, 67, 43, 0.12), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(33, 95, 91, 0.14), transparent 30%),
+    linear-gradient(135deg, var(--bg), var(--bg-accent));
+}
+
+.page {
+  width: min(1040px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0 72px;
+}
+
+.hero {
+  padding: 28px 30px 12px;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 760px;
+  margin-bottom: 18px;
+  font-size: clamp(2.2rem, 5vw, 4.4rem);
+  line-height: 0.95;
+}
+
+.lead {
+  max-width: 720px;
+  margin-bottom: 0;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.lead.compact {
+  max-width: none;
+  font-size: 1rem;
+}
+
+.card {
+  margin-top: 22px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--panel);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
+}
+
+.card h2 {
+  margin-bottom: 16px;
+  font-size: 1.45rem;
+}
+
+.requirements {
+  margin: 0;
+  padding-left: 22px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.code-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.code-block {
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--panel-strong);
+  border: 1px solid rgba(33, 95, 91, 0.12);
+}
+
+.code-block.accent {
+  border-color: rgba(160, 67, 43, 0.2);
+  background: linear-gradient(180deg, #fff8f1, #fffdf9);
+}
+
+.code-block h3 {
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+
+pre {
+  margin: 0;
+  overflow: auto;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+code {
+  font-family: Consolas, "Courier New", monospace;
+  color: var(--secondary);
+}
+
+@media (max-width: 760px) {
+  .page {
+    width: min(100%, calc(100% - 24px));
+    padding: 28px 0 48px;
+  }
+
+  .hero {
+    padding: 18px 8px 10px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .code-grid {
+    grid-template-columns: 1fr;
+  }
+}
